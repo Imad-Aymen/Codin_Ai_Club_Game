@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta 
+      name="viewport" 
+      content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover" 
+    />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="theme-color" content="#0a0e27" />
+    <title>Coding Ai - Memory Game</title>
+    <link rel="stylesheet" href="css/game-3d.css" />
+  </head>
+  <body>
+    <!-- Animated particles background -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Animated gradient orbs -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <nav class="main-nav">
+      <img src="ENS.png" alt="ENS Logo" class="logo" />
+      <div class="player-badge">مرحباً، <span id="playerName">لاعب</span></div>
+    </nav>
+
+    <header class="game-header">
+      <h1 class="main-title">
+        <span class="title-word">Coding</span>
+        <span class="title-word">Ai</span>
+        <span class="title-word">Memory</span>
+      </h1>
+      <div class="developer-tag">developed by Aymen</div>
+      <p class="subtitle">اختبر ذاكرتك بمطابقة البطاقات المتشابهة!</p>
+    </header>
+
+    <div class="container">
+      <div class="difficulty-selector">
+        <button class="difficulty-btn active" data-difficulty="easy">
+          <span class="btn-icon">🎮</span>
+          <span>سهل (4x4)</span>
+        </button>
+        <button class="difficulty-btn" data-difficulty="medium">
+          <span class="btn-icon">🔥</span>
+          <span>متوسط (4x5)</span>
+        </button>
+      </div>
+
+      <div class="game-info">
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-icon">🎯</div>
+            <span class="stat-value" id="moves">0</span>
+            <span class="stat-label">حركة</span>
+          </div>
+          <div class="stat">
+            <div class="stat-icon">⏱️</div>
+            <span class="stat-value" id="timer">00:00</span>
+            <span class="stat-label">الوقت</span>
+          </div>
+          <div class="stat">
+            <div class="stat-icon">✨</div>
+            <span class="stat-value" id="matches">0</span>
+            <span class="stat-label">تطابقات</span>
+          </div>
+        </div>
+        <div class="controls">
+          <button id="restart" class="btn-primary">
+            <span>🔄</span>
+            إعادة البدء
+          </button>
+        </div>
+      </div>
+
+      <div class="game-board" id="gameBoard"></div>
+    </div>
+
+    <!-- Win Modal -->
+    <div class="modal-overlay" id="winMessage">
+      <div class="modal-content win-modal">
+        <div class="confetti-container" id="confetti"></div>
+        <div class="trophy-icon">🏆</div>
+        <h2 class="modal-title">مبروك! لقد فزت!</h2>
+        <div class="win-stats">
+          <div class="win-stat">
+            <span class="label">عدد الحركات:</span>
+            <span class="value" id="finalMoves">0</span>
+          </div>
+          <div class="win-stat">
+            <span class="label">الوقت المستغرق:</span>
+            <span class="value" id="finalTime">00:00</span>
+          </div>
+        </div>
+        <div id="saveStatus" class="save-status"></div>
+        <div class="modal-actions">
+          <button id="playAgain" class="btn-primary">🎮 العب مرة أخرى</button>
+          <button
+            onclick="window.location.href='admin.html'"
+            class="btn-secondary"
+          >
+            📊 لوحة المتصدرين
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Input Modal -->
+    <div class="modal-overlay" id="inputModal">
+      <div class="modal-content input-modal">
+        <h2 class="modal-title">ما اسم هذه اللغة؟</h2>
+        <div id="hintContainer" class="hint-container"></div>
+        <input
+          type="text"
+          id="languageInput"
+          class="language-input"
+          placeholder="اكتب اسم اللغة..."
+          autocomplete="off"
+        />
+        <button id="submitAnswer" class="btn-primary">✓ تحقق</button>
+      </div>
+    </div>
+
+    <script src="js/game.js"></script>
+    <script src="js/particles.js"></script>
+  </body>
+</html>

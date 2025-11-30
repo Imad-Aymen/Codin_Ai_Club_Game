@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Memory Game - Login</title>
+    <link rel="stylesheet" href="css/common.css" />
+    <style>
+      .login-container {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: var(--spacing-lg);
+      }
+
+      .login-card {
+        width: 100%;
+        max-width: 450px;
+        background: rgba(30, 41, 59, 0.8);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: var(--radius-xl);
+        padding: var(--spacing-2xl);
+        box-shadow: var(--shadow-xl);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .login-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(
+          90deg,
+          var(--primary-color),
+          var(--secondary-color),
+          var(--accent-color)
+        );
+        animation: shimmer 3s ease-in-out infinite;
+      }
+
+      @keyframes shimmer {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.5;
+        }
+      }
+
+      .login-header {
+        text-align: center;
+        margin-bottom: var(--spacing-2xl);
+      }
+
+      .login-title {
+        font-size: var(--font-size-4xl);
+        font-weight: 800;
+        background: linear-gradient(
+          135deg,
+          var(--primary-light),
+          var(--secondary-color)
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: var(--spacing-sm);
+      }
+
+      .login-subtitle {
+        color: var(--text-secondary);
+        font-size: var(--font-size-base);
+      }
+
+      .fingerprint-status {
+        background: rgba(6, 182, 212, 0.1);
+        border: 1px solid rgba(6, 182, 212, 0.3);
+        border-radius: var(--radius-md);
+        padding: var(--spacing-sm) var(--spacing-md);
+        margin-bottom: var(--spacing-lg);
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-sm);
+        font-size: var(--font-size-sm);
+        color: var(--accent-color);
+      }
+
+      .fingerprint-icon {
+        width: 16px;
+        height: 16px;
+      }
+
+      .form-input {
+        background: rgba(15, 23, 42, 0.6);
+        border: 2px solid rgba(100, 116, 139, 0.3);
+        transition: all var(--transition-base);
+      }
+
+      .form-input:focus {
+        background: rgba(15, 23, 42, 0.8);
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+      }
+
+      .submit-btn {
+        width: 100%;
+        padding: var(--spacing-lg);
+        font-size: var(--font-size-lg);
+        font-weight: 700;
+        margin-top: var(--spacing-md);
+        position: relative;
+      }
+
+      .submit-btn:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+
+      .btn-content {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: var(--spacing-sm);
+      }
+
+      .hidden {
+        display: none !important;
+      }
+
+      @media (max-width: 480px) {
+        .login-card {
+          padding: var(--spacing-xl);
+        }
+
+        .login-title {
+          font-size: var(--font-size-3xl);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav style="position: fixed; top: 0; left: 0; right: 0; background: rgba(15, 23, 42, 0.95); backdrop-filter: blur(10px); padding: 15px 30px; z-index: 1000; border-bottom: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);">
+        <img src="ENS.png" alt="ENS Logo" style="height: 40px; display: block;">
+    </nav>
+    
+    <div class="login-container" style="padding-top: 80px;">
+      <div class="login-card">
+        <div class="login-header">
+          <h1 class="login-title">Memory Game</h1>
+          <p class="login-subtitle">Test your web programming knowledge</p>
+        </div>
+
+        <div id="fingerprintStatus" class="fingerprint-status">
+          <svg class="fingerprint-icon" fill="currentColor" viewBox="0 0 20 20">
+            <path
+              d="M10 2a8 8 0 100 16 8 8 0 000-16zM9 9a1 1 0 112 0v4a1 1 0 11-2 0V9zm1-5a1 1 0 100 2 1 1 0 000-2z"
+            />
+          </svg>
+          <span>Securing your session...</span>
+        </div>
+
+        <div id="alertContainer"></div>
+
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="username" class="form-label">Username</label>
+            <input
+              type="text"
+              id="username"
+              name="username"
+              class="form-input"
+              placeholder="Enter your username"
+              required
+              minlength="3"
+              maxlength="50"
+              pattern="[a-zA-Z0-9_\-]+"
+              autocomplete="username"
+            />
+            <small
+              class="text-muted"
+              style="font-size: 0.75rem; display: block; margin-top: 0.25rem"
+            >
+              3-50 characters, letters, numbers, hyphens, and underscores only
+            </small>
+          </div>
+
+          <button
+            type="submit"
+            id="submitBtn"
+            class="btn btn-primary submit-btn"
+            disabled
+          >
+            <span class="btn-content">
+              <span id="btnText">Loading...</span>
+              <div id="btnSpinner" class="spinner"></div>
+            </span>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <script src="js/fingerprint.js"></script>
+    <script src="js/login.js"></script>
+  </body>
+</html>
